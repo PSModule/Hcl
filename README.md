@@ -1,10 +1,10 @@
 # Hcl
 
-Hcl is intended to be a PowerShell module for working with HCL.
+Hcl is intended to be a PowerShell module for working with HashiCorp Configuration Language (HCL).
 
 ## Status
 
-This repository is currently in progress. The current conversion commands are stubs and throw NotImplementedException, so there are no supported HCL conversion commands or usage examples to document yet.
+This repository is currently in progress. The current conversion commands are stubs and throw `System.NotImplementedException`, so there are no supported HCL conversion commands or usage examples to document yet.
 
 ## Documentation
 
