@@ -66,4 +66,5 @@ To discover the commands and their examples from your session:
 ```powershell
 Get-Command -Module Hcl
 Get-Help -Name ConvertFrom-Hcl -Examples
+Get-Help -Name ConvertTo-Hcl -Examples
 ```
