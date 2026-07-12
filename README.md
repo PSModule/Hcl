@@ -1,15 +1,69 @@
 # Hcl
 
-Hcl is intended to be a PowerShell module for working with [HashiCorp Configuration Language (HCL)](https://github.com/hashicorp/hcl).
+A PowerShell module for working with [HashiCorp Configuration Language (HCL)](https://github.com/hashicorp/hcl), as used in
+[Terraform](https://www.terraform.io/), [OpenTofu](https://opentofu.org/), and other infrastructure-as-code tools. It parses `.tf`
+configuration files, `.tfvars` variable files, and `locals {}` blocks into PowerShell objects, and converts PowerShell objects back to HCL.
 
-## Status
+## Installation
 
-This repository is currently in progress. The current conversion commands are stubs and throw `[System.NotImplementedException]`, so there are no supported HCL conversion commands yet. Example files may exist for future behavior, but they are not supported usage examples yet.
+Install the module from the PowerShell Gallery:
+
+```powershell
+Install-PSResource -Name Hcl
+Import-Module -Name Hcl
+```
+
+## Usage
+
+### Example: Parse a Terraform locals block
+
+```powershell
+$hcl = @'
+locals {
+  environment = "production"
+  region      = "us-east-1"
+  tags = {
+    project = "myapp"
+    team    = "platform"
+  }
+}
+'@
+$result = ConvertFrom-Hcl -InputObject $hcl
+$result.locals.environment  # production
+$result.locals.tags.project # myapp
+```
+
+### Example: Parse a .tfvars file
+
+```powershell
+$tfvars = Get-Content -Path 'terraform.tfvars' -Raw
+$variables = ConvertFrom-Hcl -InputObject $tfvars
+$variables.region  # us-east-1
+```
+
+### Example: Convert a PowerShell object to HCL
+
+```powershell
+$config = [ordered]@{
+    resource = [ordered]@{
+        aws_instance = [ordered]@{
+            example = [ordered]@{
+                ami           = 'ami-0c55b159cbfafe1f0'
+                instance_type = 't2.micro'
+            }
+        }
+    }
+}
+ConvertTo-Hcl -InputObject $config
+```
 
 ## Documentation
 
-When this module is implemented, command details should live in PowerShell help and generated documentation rather than being duplicated in this README.
+Documentation is published at [psmodule.io/Hcl](https://psmodule.io/Hcl/).
 
-## Contributing
+To discover the commands and their examples from your session:
 
-Issues and pull requests are welcome when implementation work begins.
+```powershell
+Get-Command -Module Hcl
+Get-Help -Name ConvertFrom-Hcl -Examples
+```
